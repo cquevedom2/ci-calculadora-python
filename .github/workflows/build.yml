@@ -1,0 +1,27 @@
+name: Ejecución Automática Python
+
+# Se ejecuta cada vez que haya un push
+on: 
+  push:
+    branches:
+      - main
+      - master
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+    # 1. Traer el código del repositorio
+    - name: Checkout del código
+      uses: actions/checkout@v4
+
+    # 2. Configurar el entorno de Python
+    - name: Configurar Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: "3.12"
+
+    # 3. Ejecutar el script
+    - name: Ejecutar calculadora.py
+      run: python calculadora.py
